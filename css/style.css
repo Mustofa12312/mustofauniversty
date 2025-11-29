@@ -1,0 +1,584 @@
+/* =============== RESET & GLOBAL =============== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f5f7fb;
+    color: #111827;
+    min-height: 100vh;
+}
+
+/* Container helper */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Links */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* =============== DARK MODE TOGGLE =============== */
+.darkmode-toggle {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    background: #111827;
+    color: #f9fafb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1200;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35);
+    font-size: 20px;
+    transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.darkmode-toggle:hover {
+    transform: translateY(-3px) scale(1.03);
+    background: #2563eb;
+}
+
+/* =============== NAVBAR =============== */
+header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 1px 8px rgba(15, 23, 42, 0.08);
+}
+
+.navbar {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 700;
+    color: #2563eb;
+    letter-spacing: .5px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 26px;
+}
+
+.nav-links li a {
+    font-size: 14px;
+    font-weight: 500;
+    color: #111827;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    transition: color .2s ease, border-color .2s ease;
+}
+
+.nav-links li a:hover {
+    color: #2563eb;
+    border-color: #2563eb;
+}
+
+.nav-links li a.active {
+    color: #2563eb;
+    border-color: #2563eb;
+}
+
+/* Mobile menu basic (opsional, tanpa JS) */
+@media (max-width: 768px) {
+    .nav-links {
+        gap: 16px;
+        font-size: 13px;
+    }
+}
+
+/* Offset page content because of fixed header */
+body {
+    padding-top: 70px;
+}
+
+/* =============== HERO SLIDER =============== */
+.slider {
+    position: relative;
+    width: 100%;
+    height: 80vh;
+    max-height: 720px;
+    overflow: hidden;
+    background: #000;
+}
+
+.slides {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-position: center;
+    background-size: cover;
+    opacity: 0;
+    transition: opacity 0.7s ease-in-out;
+}
+
+.slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.15));
+}
+
+.slide-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 7%;
+    padding-right: 7%;
+    color: #f9fafb;
+}
+
+.slide-content h1 {
+    font-size: clamp(32px, 4vw, 52px);
+    max-width: 480px;
+    line-height: 1.2;
+    margin-bottom: 14px;
+    font-weight: 700;
+}
+
+.slide-content p {
+    font-size: 15px;
+    max-width: 420px;
+    opacity: .9;
+}
+
+/* Slider controls */
+.slider-controls {
+    position: absolute;
+    width: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    padding: 0 25px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.slider-controls span {
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #f9fafb;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    pointer-events: auto;
+    font-size: 22px;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.slider-controls span:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+}
+
+/* =============== FEATURES SECTION =============== */
+.features {
+    width: 90%;
+    max-width: 1200px;
+    margin: 50px auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.feature-box {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 22px 20px 26px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.feature-box h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: #111827;
+}
+
+.feature-box p {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.feature-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+    border-color: #2563eb;
+}
+
+/* =============== COURSES PAGE =============== */
+.courses-page {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto 60px;
+}
+
+.courses-page h1 {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #111827;
+}
+
+.course-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.course-card {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.course-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.course-card h3 {
+    font-size: 18px;
+    margin: 16px 18px 6px;
+}
+
+.course-card p {
+    font-size: 14px;
+    color: #6b7280;
+    margin: 0 18px 18px;
+}
+
+.course-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 48px rgba(15, 23, 42, 0.12);
+}
+
+/* =============== REGISTER FORM =============== */
+.register-form {
+    width: 90%;
+    max-width: 420px;
+    margin: 60px auto 80px;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 28px 28px 32px;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.register-form h1 {
+    text-align: center;
+    margin-bottom: 18px;
+    font-size: 24px;
+}
+
+.register-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.register-form input,
+.register-form select {
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    padding: 10px 12px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    background: #f9fafb;
+}
+
+.register-form input:focus,
+.register-form select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 1px rgba(37, 99, 235, .5);
+    background: #ffffff;
+}
+
+.register-form button {
+    margin-top: 10px;
+    border: none;
+    padding: 11px 0;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #f9fafb;
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.45);
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+.register-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px rgba(37, 99, 235, 0.55);
+    filter: brightness(1.05);
+}
+
+/* =============== DASHBOARD =============== */
+.dashboard {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto 60px;
+}
+
+.dashboard h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.dashboard-container {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 24px;
+}
+
+/* Profile card */
+.profile-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 22px 18px 18px;
+    text-align: center;
+    box-shadow: 0 14px 38px rgba(15, 23, 42, 0.1);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.profile-card img {
+    width: 90px;
+    height: 90px;
+    border-radius: 999px;
+    object-fit: cover;
+    margin-bottom: 12px;
+}
+
+.profile-card h3 {
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.profile-card p {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* Dashboard menu */
+.dashboard-menu {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 22px 20px 24px;
+    box-shadow: 0 14px 38px rgba(15, 23, 42, 0.09);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.dashboard-menu h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.dashboard-menu ul {
+    list-style: none;
+    margin-top: 6px;
+}
+
+.dashboard-menu ul li {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f3f4ff;
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #111827;
+}
+
+/* =============== DARK MODE STYLES =============== */
+body.dark {
+    background: #020617;
+    color: #e5e7eb;
+}
+
+body.dark header {
+    background: rgba(15, 23, 42, 0.96);
+    box-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
+}
+
+body.dark .logo {
+    color: #60a5fa;
+}
+
+body.dark .nav-links li a {
+    color: #e5e7eb;
+}
+
+body.dark .nav-links li a.active,
+body.dark .nav-links li a:hover {
+    color: #60a5fa;
+    border-color: #60a5fa;
+}
+
+/* Dark cards */
+body.dark .feature-box,
+body.dark .course-card,
+body.dark .register-form,
+body.dark .dashboard-menu,
+body.dark .profile-card {
+    background: #020617;
+    border-color: rgba(75, 85, 99, 0.8);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.85);
+}
+
+body.dark .feature-box p,
+body.dark .course-card p,
+body.dark .profile-card p,
+body.dark .dashboard-menu ul li {
+    color: #9ca3af;
+}
+
+body.dark .course-card:hover,
+body.dark .feature-box:hover {
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9);
+}
+
+/* Inputs dark */
+body.dark .register-form input,
+body.dark .register-form select {
+    background: #020617;
+    border-color: #4b5563;
+    color: #e5e7eb;
+}
+
+body.dark .register-form input::placeholder,
+body.dark .register-form select {
+    color: #9ca3af;
+}
+
+/* Dashboard list item dark */
+body.dark .dashboard-menu ul li {
+    background: #030712;
+}
+
+/* Dark slider overlay tweak */
+body.dark .slide::before {
+    background: linear-gradient(to right, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.4));
+}
+
+/* =============== RESPONSIVE BREAKPOINTS =============== */
+@media (max-width: 1024px) {
+    .features {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .course-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .profile-card {
+        max-width: 340px;
+        justify-self: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .slider {
+        height: 70vh;
+    }
+
+    .slider-controls span {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .course-list {
+        grid-template-columns: 1fr;
+    }
+
+    .courses-page h1,
+    .dashboard h1,
+    .register-form h1 {
+        text-align: center;
+    }
+
+    .dashboard {
+        margin-top: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 10px 0;
+    }
+
+    .nav-links {
+        gap: 10px;
+        font-size: 12px;
+    }
+
+    .slide-content {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .slide-content p {
+        font-size: 13px;
+    }
+
+    .register-form {
+        padding: 22px 18px 26px;
+    }
+}

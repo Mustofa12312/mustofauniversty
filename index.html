@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mustofa University</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- AOS Animation -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+
+</head>
+
+<body>
+
+    <!-- Dark Mode Toggle -->
+    <div class="darkmode-toggle" onclick="toggleDarkMode()">
+        🌙
+    </div>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Mustofa University</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- SLIDER -->
+    <section class="slider" id="slider">
+        <div class="slides">
+            <div class="slide" style="background-image: url('img/campus.jpg');">
+                <div class="slide-content">
+                    <h1>Dengan Guru Yang Memang Ahli Di Bidangnya</h1>
+                    <p>Dilengkapi Dengan Teknologi Terbaru Di Dalamnya.</p>
+                </div>
+            </div>
+
+            <div class="slide" style="background-image: url('img/students.jpg');">
+                <div class="slide-content">
+                    <h1>Anda Akan Menjadi Versi Terbaik</h1>
+                    <p>Kembangkan potensi dan keterampilan.</p>
+                </div>
+            </div>
+
+            <div class="slide" style="background-image: url('img/course1.jpg');">
+                <div class="slide-content">
+                    <h1>Masuklah Ke University Kami</h1>
+                    <p>Akses berbagai program akademik.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slider-controls">
+            <span class="prev" onclick="prevSlide()">❮</span>
+            <span class="next" onclick="nextSlide()">❯</span>
+        </div>
+    </section>
+
+    <script src="js/slider.js"></script>
+
+    <!-- FEATURES -->
+    <section class="features">
+        <div class="feature-box" data-aos="fade-up">
+            <h3>Graduation</h3>
+            <p>Universitas kami diakui secara internasional.</p>
+        </div>
+
+        <div class="feature-box" data-aos="fade-up" data-aos-delay="200">
+            <h3>Campus Life</h3>
+            <p>Pengalaman terbaik di lingkungan akademik.</p>
+        </div>
+
+        <div class="feature-box" data-aos="fade-up" data-aos-delay="400">
+            <h3>Education Services</h3>
+            <p>Layanan pembelajaran terbaik.</p>
+        </div>
+    </section>
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
